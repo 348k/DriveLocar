@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DriveLoca - Vehicle Return Panel</title>
+<!-- Load Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter for a modern look -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            dl: {
+              bg: '#050b14', // Deep dark background
+              card: '#0f172a', // Card background
+              cyan: '#00d4ff', // Neon Cyan accent
+              cyanHover: '#33ddff',
+              border: 'rgba(255, 255, 255, 0.1)',
+            }
+          },
+          boxShadow: {
+            'neon': '0 0 15px rgba(0, 212, 255, 0.3), 0 0 30px rgba(0, 212, 255, 0.1)',
+            'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Layout, Grid Background, and Glassmorphism -->
+<style data-purpose="layout-and-effects">
+    body {
+      background-color: #050b14;
+      color: #e2e8f0;
+    }
+
+    /* Abstract Grid Background */
+    .bg-grid-pattern {
+      background-size: 50px 50px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-sidebar {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Custom Scrollbar for sleek look */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="h-screen w-full overflow-hidden flex font-sans antialiased selection:bg-dl-cyan selection:text-black relative">
+<!-- Background Grid Effect -->
+<div class="bg-grid-pattern"></div>
+<!-- BEGIN: Sidebar -->
+<aside class="w-64 h-full glass-sidebar flex flex-col justify-between shrink-0 z-20" data-purpose="sidebar-navigation">
+<div>
+<!-- Logo Area -->
+<div class="p-6 mb-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00d4ff] to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+<span class="text-white font-bold text-xl">D</span>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-white">DriveLoca</h1>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col py-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-gradient-to-r from-cyan-900/30 to-transparent text-white border-l-4 border-cyan-400 shadow-[0_0_15px_rgba(0,240,255,0.15)] transition-all" href="#">
+  <span class="font-semibold tracking-wide">BOOKING</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+  <span>FLEET</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+  <span>ADMIN PANEL</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+  <span>REGISTRATION</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+  <span>PROFILE</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- END: Sidebar -->
+<!-- BEGIN: Main Content Area -->
+<main class="flex-1 p-8 overflow-y-auto relative z-10" data-purpose="main-layout">
+<!-- Page Header -->
+<header class="mb-8">
+<h2 class="text-4xl font-bold text-white tracking-tight">Vehicle Return Panel</h2>
+</header>
+<!-- Content Grid (2 Columns) -->
+<div class="grid grid-cols-12 gap-8 h-[calc(100vh-140px)] min-h-[600px]">
+<!-- BEGIN: Active Rentals List (Left Panel) -->
+<section class="col-span-12 lg:col-span-8 glass-card rounded-2xl p-6 flex flex-col" data-purpose="active-rentals-panel">
+<h3 class="text-lg font-semibold text-white mb-6">Active Rentals List</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-xs font-medium text-gray-400 border-b border-white/10 uppercase tracking-wider">
+<th class="pb-3 pl-4">Vehicle</th>
+<th class="pb-3">Customer</th>
+<th class="pb-3">Due Date</th>
+<th class="pb-3">Status</th>
+<th class="pb-3 text-right pr-4">Action</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<!-- Row 1: Selected / Overdue -->
+<tr class="group relative">
+<td class="absolute inset-0 rounded-lg pointer-events-none -z-10" colspan="5" style="border: 1px solid #00d4ff; box-shadow: inset 0 0 10px rgba(0, 212, 255, 0.2);"></td>
+<td class="py-4 pl-4 font-medium text-white">Tesla Model 3 - DL24X7</td>
+<td class="py-4 text-gray-300">John Doe</td>
+<td class="py-4 text-gray-300">Oct 27, 10:00 AM</td>
+<td class="py-4 text-red-400 font-medium" style="color: #ff3333;">Overdue</td>
+<td class="py-4 text-right pr-4">
+<button class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded text-xs text-white flex items-center gap-1 ml-auto transition-colors">
+        Select <svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</td>
+</tr>
+<!-- Spacer -->
+<tr><td class="h-2" colspan="5"></td></tr>
+<!-- Row 2: Active -->
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="py-4 pl-4 font-medium text-gray-300">BMW X5 - DL99Y3</td>
+<td class="py-4 text-gray-400">Jane Smith</td>
+<td class="py-4 text-gray-400">Oct 26, 2:00 PM</td>
+<td class="py-4 text-emerald-400 font-medium" style="color: #00ff88;">Active</td>
+<td class="py-4 text-right pr-4">
+<button class="px-3 py-1.5 bg-transparent border border-slate-700 hover:border-slate-500 rounded text-xs text-gray-400 flex items-center gap-1 ml-auto transition-colors">
+        Select <svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</td>
+</tr>
+<!-- Row 3: Active (Added border-b) -->
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="py-4 pl-4 font-medium text-gray-300">Audi Q7 - DLSS28</td>
+<td class="py-4 text-gray-400">Mike Brown</td>
+<td class="py-4 text-gray-400">Oct 28, 11:00 AM</td>
+<td class="py-4 text-emerald-400 font-medium" style="color: #00ff88;">Active</td>
+<td class="py-4 text-right pr-4">
+<button class="px-3 py-1.5 bg-transparent border border-slate-700 hover:border-slate-500 rounded text-xs text-gray-400 flex items-center gap-1 ml-auto transition-colors">
+        Select <svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- END: Active Rentals List -->
+<!-- BEGIN: Return Details (Right Panel) -->
+<section class="col-span-12 lg:col-span-4 glass-card rounded-2xl p-6 flex flex-col justify-between" data-purpose="return-details-panel">
+<div>
+<h3 class="text-lg font-semibold text-white mb-6 border-b border-white/10 pb-4">
+            Return Details - Tesla Model 3 (DL24X7)
+          </h3>
+<!-- Booking Info Grid -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div>
+<p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Booking Info</p>
+<p class="text-sm font-medium text-white">John Doe</p>
+<p class="text-xs text-gray-400">Oct 25-27, 2024</p>
+</div>
+<div class="border-l border-white/10 pl-4">
+<p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Current Mileage</p>
+<p class="text-sm font-medium text-white">15,200 miles</p>
+</div>
+</div>
+<!-- Input Section -->
+<div class="mb-8" data-purpose="return-input">
+<h4 class="text-sm font-medium text-white mb-3">Return Input</h4>
+<label class="block text-xs text-gray-400 mb-2">New Mileage</label>
+<input class="w-full rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-[#00d4ff] transition-all placeholder-gray-500 font-mono text-lg" style="background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);" type="text" value="15,450"/>
+</div>
+<!-- Calculate Button -->
+<button class="w-full py-3 rounded-lg text-black font-bold text-sm tracking-wide transform hover:-translate-y-0.5 transition-all duration-300 mb-8" style="background: linear-gradient(90deg, #00d4ff, #00aaff); box-shadow: 0 0 20px #00d4ff;">
+            CALCULATE FINAL VALUE
+          </button>
+<!-- Final Value Breakdown -->
+<div class="bg-black/20 rounded-xl p-4 border border-white/5 space-y-3">
+<h4 class="text-sm font-semibold text-white mb-2">Final Value Breakdown</h4>
+<div class="flex justify-between text-sm">
+<span class="text-gray-400">Base Rate</span>
+<span class="text-white font-medium">$200.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-gray-400">Mileage Overage</span>
+<span class="text-white font-medium">$50.00</span>
+</div>
+<div class="flex justify-between text-sm items-center">
+<span class="text-red-400 flex items-center gap-1.5">
+                Late Fee (10% of Base) 
+                <!-- Warning Icon -->
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</span>
+<span class="text-red-400 font-medium">$20.00</span>
+</div>
+<div class="border-t border-white/10 my-2 pt-2 flex justify-between items-center">
+<span class="text-gray-200 font-medium">Total Due:</span>
+<span class="text-xl font-bold text-white">$270.00</span>
+</div>
+</div>
+</div>
+<!-- Confirm Button -->
+<button class="w-full mt-6 py-3 border border-slate-600 rounded-lg text-gray-300 hover:text-white hover:border-white hover:bg-white/5 transition-all text-sm font-medium">
+          Confirm Return
+        </button>
+</section>
+<!-- END: Return Details -->
+</div>
+</main>
+<!-- END: Main Content Area -->
+</body></html><!-- MISSING_IMAGES:
+- LOGO_IMG: A logo for the top left corner of the sidebar
+-->

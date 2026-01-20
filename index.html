@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DriveLoca Dashboard</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dl-bg': '#0a0a0f',
+            'dl-cyan': '#00f0ff',
+            'dl-purple': '#bc13fe',
+            'dl-yellow': '#ffd700',
+            'dl-surface': 'rgba(255, 255, 255, 0.05)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dl-bg': '#0a0a0f',
+            'dl-cyan': '#00f0ff',
+            'dl-purple': '#bc13fe',
+            'dl-yellow': '#ffd700',
+            'dl-surface': 'rgba(255, 255, 255, 0.05)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles -->
+<style data-purpose="glassmorphism">
+    /* Base Glassmorphism utility */
+    .glass-panel {
+      background: rgba(10, 10, 15, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Specific styling for the selected card glow effect */
+    .card-selected {
+      border: 1px solid cyan !important;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.4) !important;
+      position: relative;
+    }
+    /* Gradient text for brand logo */
+    .text-gradient {
+      background: linear-gradient(to right, #00f0ff, #bc13fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    /* Input field styling override */
+    .input-glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+    
+    /* Custom Checkout Button */
+    .btn-checkout {
+        background: #FFD700;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+    .btn-checkout:hover {
+        background: #e6c200;
+    }
+  </style>
+<style data-purpose="scrollbars">
+    /* Custom scrollbar for webkit */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f0f12; 
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333; 
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555; 
+    }
+  </style>
+</head>
+<body class="bg-dl-bg text-gray-300 font-sans antialiased min-h-screen flex overflow-hidden">
+<!-- BEGIN: Sidebar -->
+<!-- Left Sidebar with Logo, Nav, and Booking Estimate -->
+<aside class="w-80 flex-shrink-0 h-screen glass-panel border-r border-white/10 flex flex-col justify-between z-20 relative overflow-y-auto hidden lg:flex">
+<!-- Top Section: Logo & Navigation -->
+<div>
+<!-- Logo Container -->
+<div class="h-24 flex items-center justify-center border-b border-white/5 relative">
+<!-- Use placeholder image for logo, but falling back to text if needed, styling container -->
+<img alt="DriveLoca" class="w-16 h-16 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4Vmqe6IJ-QwXoJmTvTqYEh3p4KwsmhzzHMfyqR8v_1A4tJ91Yt2xTmo8lxdrx_VlYOmzMaIa9e6U76_9ipICaGFM1-zDCDZUzSlRJGZUa3WoGgYgCUzKJhZVdTTQnnysKMn1CNEkU5WRTgciCEiCCvrGp9HdcIJzHSzVLC7HuTUZCvQ_T86qSoP_9kLJWjyOxGppS2VOvyisAwePjrnSfJi4fWDE_PhXyPh63JfXPTKZma3Yd9A3Ti4-axTYdohO_YjofCr9NlqgZ"/>
+<!-- Fallback text visualization if logo is purely graphical in prompt -->
+<div class="absolute bottom-2 text-xs tracking-[0.3em] text-dl-cyan font-bold opacity-80">DRIVELOCA</div>
+</div>
+<!-- Navigation -->
+<nav class="mt-8 px-4 space-y-2">
+<!-- Active Item -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-gradient-to-r from-cyan-900/30 to-transparent text-white border-l-4 border-cyan-400 shadow-[0_0_15px_rgba(0,240,255,0.15)] transition-all" href="#">
+<svg class="w-5 h-5 text-dl-cyan" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="font-semibold tracking-wide">BOOKING</span>
+</a>
+<!-- Inactive Items -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 10-4 0 2 2 0 004 0zm10 0a2 2 0 10-4 0 2 2 0 004 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>FLEET</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>ADMIN PANEL</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>REGISTRATION</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>PROFILE</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Section: Booking Estimate -->
+<div class="p-6">
+<div class="glass-panel p-5 rounded-2xl relative overflow-hidden group">
+<!-- Abstract Decoration lines -->
+<div class="absolute top-0 right-0 w-20 h-20 bg-blue-500/10 rounded-full blur-xl -mr-10 -mt-10"></div>
+<h3 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">Booking Estimate</h3>
+<div class="mb-6">
+<span class="block text-xs text-[#FFD700] mb-1 font-semibold uppercase">Total Value:</span>
+<span class="block text-3xl font-bold text-[#FFD700] font-mono">$450.00</span>
+</div>
+<div class="mb-6">
+<span class="block text-xs text-dl-yellow mb-1 font-semibold uppercase">Total Value:</span>
+<span class="block text-3xl font-bold text-dl-yellow font-mono">$450.00</span>
+</div>
+<button class="w-full bg-[#FFD700] hover:bg-[#FFD700]/90 text-black font-bold py-3 px-4 rounded shadow-lg transition-all uppercase text-sm tracking-wide transform hover:-translate-y-0.5">
+          Proceed to Checkout
+        </button>
+</div>
+</div>
+</aside>
+<!-- END: Sidebar -->
+<!-- BEGIN: Main Content Area -->
+<main class="flex-1 h-screen overflow-y-auto relative p-4 md:p-8">
+<!-- Decorative background glow for main area -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
+<div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-dl-purple/20 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[20%] w-[600px] h-[600px] bg-dl-cyan/10 rounded-full blur-[120px]"></div>
+</div>
+<!-- Content Wrapper -->
+<div class="relative z-10 max-w-7xl mx-auto">
+<!-- BEGIN: Top Bar (Date Picker) -->
+<!-- A glass bar spanning the top with date inputs -->
+<header class="glass-panel rounded-xl p-4 mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4 w-full md:w-auto flex-1">
+<label class="text-gray-400 text-sm whitespace-nowrap font-semibold tracking-wide">PICK-UP DATE:</label>
+<div class="relative w-full">
+<input class="bg-white/10 text-white w-full rounded-lg py-2 px-4 focus:ring-1 focus:ring-dl-cyan focus:border-dl-cyan text-center font-mono tracking-wider outline-none" readonly="" type="text" value="2023-10-26"/>
+</div>
+</div>
+<!-- Arrow Icon -->
+<div class="text-gray-500">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto flex-1">
+<label class="text-gray-400 text-sm whitespace-nowrap font-semibold tracking-wide">RETURN DATE:</label>
+<div class="relative w-full">
+<input class="bg-white/10 text-white w-full rounded-lg py-2 px-4 focus:ring-1 focus:ring-dl-cyan focus:border-dl-cyan text-center font-mono tracking-wider outline-none" readonly="" type="text" value="2023-10-29"/>
+</div>
+</div>
+</header>
+<!-- END: Top Bar -->
+<!-- BEGIN: Car Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- CARD 1: Selected (Tesla) -->
+<!-- Note the 'card-selected' class for the glow effect -->
+<article class="glass-panel rounded-2xl p-5 card-selected transition-transform hover:scale-[1.01] duration-300">
+<!-- Car Image -->
+<div class="h-40 w-full mb-4 flex items-center justify-center overflow-hidden rounded-lg bg-white/5">
+<img alt="Tesla Model Y" class="w-full h-full object-contain p-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTfI2Tbm8rDEVzrEYK7j5tTL-XvohfeWeTu3-EV3gBVS00Hxaa8DSIkZgQpel4ixpgod1J9CmEXyDLMtFFVWAEy3PbFDSZ7RCH5byrpQJblabBtrU0l555pGF6hBMy5pUcUNeLEJRMLmb68UJF-mxlubEvi6_qcqKwQpeXIJY2K9odYI4469ANj4tzrxW1AshZvLt2MxSnfpcimEG5pxoKU-7PKbxoRRt9g7AQbIlNm1TRFpJEQ3uYnLxB-tLrYOtIxZILdki8Zcie"/>
+</div>
+<!-- Car Details -->
+<div class="space-y-1 mb-6">
+<div class="text-sm text-white">Model: <span class="font-semibold">Tesla Model Y</span></div>
+<div class="text-sm text-gray-400">Brand: <span class="text-white">Tesla</span></div>
+<div class="text-sm text-gray-400">Plates: <span class="text-white font-mono">CYB-392</span></div>
+</div>
+<!-- Specs Row -->
+<div class="flex justify-between items-center mb-6 px-2 text-gray-400 text-xs text-center">
+<div class="flex flex-col items-center gap-1">
+<!-- AC Icon -->
+<svg class="w-5 h-5 text-dl-cyan" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>AC</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<!-- Transmission Icon -->
+<svg class="w-5 h-5 text-dl-purple" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Auto</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<!-- Seats Icon -->
+<svg class="w-5 h-5 text-gray-300" fill="currentColor" viewbox="0 0 24 24"><path d="M4 18v3h3v-3h10v3h3v-6H4zm15-8h-2c-1.1 0-2 .9-2 2v2h4v-2c0-1.1-.9-2-2-2zM7 10H5c-1.1 0-2 .9-2 2v2h4v-2c0-1.1-.9-2-2-2z"></path></svg>
+<span>5</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<!-- Battery Icon -->
+<svg class="w-5 h-5 text-dl-cyan" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>330ml</span>
+</div>
+</div>
+<!-- Price -->
+<div class="text-right border-t border-white/10 pt-4">
+<span class="text-xl font-bold text-dl-yellow font-mono">$150/day</span>
+</div>
+</article>
+<!-- CARD 2: Standard (BMW) -->
+<article class="glass-panel rounded-2xl p-5 hover:border-white/30 transition-all duration-300">
+<!-- Car Image -->
+<div class="h-40 w-full mb-4 flex items-center justify-center overflow-hidden rounded-lg bg-white/5">
+<img alt="BMW I4 M50" class="w-full h-full object-contain p-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYYIDolYQGHdy-x2RNWOwiQzKiOjj5uwkKvbvORIq7KLtRklVCvji8JIHJhNG5RZg-oSTXYycpV37x7fAFhxpYX_re8a13sQYWf4nuHCUITF28g_XIbNkKTMLdDITFANSPIhwHW4Uu0qqkG0pBRmXvjKYNvwE-f62RPUs2wTiZp-7NYSWCBdZe_fofb3bQFSyprIFv4yBmIpuwK3qAtvu5L1zr1yFzdlHqw-KHpzGY2AZeHSKKSk-tj0wy9MyXHq44Tcqx_zy7e47Y"/>
+</div>
+<!-- Car Details -->
+<div class="space-y-1 mb-6">
+<div class="text-sm text-gray-400">Model: <span class="text-white font-semibold">BMW I4 M50</span></div>
+<div class="text-sm text-gray-400">Brand: <span class="text-white">BMW</span></div>
+<div class="text-sm text-gray-400">Plates: <span class="text-white font-mono">N30-719</span></div>
+</div>
+<!-- Specs Row -->
+<div class="flex justify-between items-center mb-6 px-2 text-gray-400 text-xs text-center">
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5 text-dl-cyan" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>AC</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5 text-dl-purple" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Auto</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5 text-gray-300" fill="currentColor" viewbox="0 0 24 24"><path d="M4 18v3h3v-3h10v3h3v-6H4zm15-8h-2c-1.1 0-2 .9-2 2v2h4v-2c0-1.1-.9-2-2-2zM7 10H5c-1.1 0-2 .9-2 2v2h4v-2c0-1.1-.9-2-2-2z"></path></svg>
+<span>5</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5 text-dl-cyan" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>350ml</span>
+</div>
+</div>
+<!-- Price -->
+<div class="text-right border-t border-white/10 pt-4">
+<span class="text-xl font-bold text-dl-yellow font-mono">$180/day</span>
+</div>
+</article>
+<!-- CARD 3: Maintenance (Tahoe) -->
+<article class="glass-panel rounded-2xl p-5 relative opacity-90">
+<!-- Car Image Container -->
+<div class="h-40 w-full mb-4 flex items-center justify-center overflow-hidden rounded-lg bg-white/5 relative">
+<!-- Dimmed Image -->
+<img alt="Chevrolet Tahoe" class="w-full h-full object-contain p-2 opacity-30 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7Vwp2taUU39Uebd06udZqDLXy2ZGerxA1fUzc4l_aQhKAVsdrkwWEOzMnY3lHHVDiX3scbQpTMzJ9JFKXrP08u4anpDKpV0hRjj2IA66hQESsE9TmQ9BzFefcrNpwvb44HgYGv3FFlr0bt1SkPqH6CwKqlmojg-CHISaP8H1eD7V7MyadmTP2TuFGfuTYNZOQ1bc5MuAaB025gx3t9Ja2aOIa8w-Gvw2xblrfT-oXa7fRgrIUmO8uyB_17uVB8MSTO0Eqc4yFsA5a"/>
+<!-- Maintenance Overlay Text -->
+<div class="absolute inset-0 flex items-center justify-center">
+<h4 class="text-red-500 font-black text-xl tracking-wider drop-shadow-md border-b-2 border-red-500 text-red-500 font-black text-xl tracking-wider drop-shadow-md border-b-2 border-red-500">IN MAINTENANCE</h4>
+</div>
+</div>
+<!-- Car Details -->
+<div class="space-y-1 mb-6 text-gray-500">
+<div class="text-sm">Model: <span class="text-gray-400">Chevrolet Tahoe</span></div>
+<div class="text-sm">Brand: <span class="text-gray-400">Chevrolet</span></div>
+<div class="text-sm">Plates: <span class="text-gray-400 font-mono">FOR-456</span></div>
+</div>
+<!-- Specs Row (Dimmed) -->
+<div class="flex justify-between items-center mb-6 px-2 text-gray-600 text-xs text-center opacity-60">
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>AC</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Auto</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M4 18v3h3v-3h10v3h3v-6H4zm15-8h-2c-1.1 0-2 .9-2 2v2h4v-2c0-1.1-.9-2-2-2zM7 10H5c-1.1 0-2 .9-2 2v2h4v-2c0-1.1-.9-2-2-2z"></path></svg>
+<span>7</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>356ml</span>
+</div>
+</div>
+<!-- Price (Dimmed) -->
+<div class="text-right border-t border-white/5 pt-4">
+<span class="text-xl font-bold text-gray-500 font-mono line-through">$150/day</span>
+</div>
+</article>
+<!-- CARD 4: Another Tesla Row 2 -->
+<article class="glass-panel rounded-2xl p-5 hover:border-white/30 transition-all duration-300">
+<div class="h-40 w-full mb-4 flex items-center justify-center overflow-hidden rounded-lg bg-white/5">
+<img alt="Tesla Model Y" class="w-full h-full object-contain p-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTfI2Tbm8rDEVzrEYK7j5tTL-XvohfeWeTu3-EV3gBVS00Hxaa8DSIkZgQpel4ixpgod1J9CmEXyDLMtFFVWAEy3PbFDSZ7RCH5byrpQJblabBtrU0l555pGF6hBMy5pUcUNeLEJRMLmb68UJF-mxlubEvi6_qcqKwQpeXIJY2K9odYI4469ANj4tzrxW1AshZvLt2MxSnfpcimEG5pxoKU-7PKbxoRRt9g7AQbIlNm1TRFpJEQ3uYnLxB-tLrYOtIxZILdki8Zcie"/>
+</div>
+<div class="space-y-1 mb-6">
+<div class="text-sm text-gray-400">Model: <span class="text-white font-semibold">Tesla Model Y</span></div>
+<div class="text-sm text-gray-400">Brand: <span class="text-white">Tesla</span></div>
+<div class="text-sm text-gray-400">Plates: <span class="text-white font-mono">CYB-392</span></div>
+</div>
+<!-- Specs omitted for brevity, keeping visual structure -->
+<div class="flex justify-between items-center mb-6 px-2 text-gray-400 text-xs text-center">
+<span>...</span>
+</div>
+<div class="text-right border-t border-white/10 pt-4">
+<span class="text-xl font-bold text-dl-yellow font-mono">$150/day</span>
+</div>
+</article>
+<!-- CARD 5: Another BMW Row 2 -->
+<article class="glass-panel rounded-2xl p-5 hover:border-white/30 transition-all duration-300">
+<div class="h-40 w-full mb-4 flex items-center justify-center overflow-hidden rounded-lg bg-white/5">
+<img alt="BMW I4 M50" class="w-full h-full object-contain p-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYYIDolYQGHdy-x2RNWOwiQzKiOjj5uwkKvbvORIq7KLtRklVCvji8JIHJhNG5RZg-oSTXYycpV37x7fAFhxpYX_re8a13sQYWf4nuHCUITF28g_XIbNkKTMLdDITFANSPIhwHW4Uu0qqkG0pBRmXvjKYNvwE-f62RPUs2wTiZp-7NYSWCBdZe_fofb3bQFSyprIFv4yBmIpuwK3qAtvu5L1zr1yFzdlHqw-KHpzGY2AZeHSKKSk-tj0wy9MyXHq44Tcqx_zy7e47Y"/>
+</div>
+<div class="space-y-1 mb-6">
+<div class="text-sm text-gray-400">Model: <span class="text-white font-semibold">BMW I4 M50</span></div>
+<div class="text-sm text-gray-400">Brand: <span class="text-white">BMW</span></div>
+<div class="text-sm text-gray-400">Plates: <span class="text-white font-mono">N30-719</span></div>
+</div>
+<div class="flex justify-between items-center mb-6 px-2 text-gray-400 text-xs text-center">
+<span>...</span>
+</div>
+<div class="text-right border-t border-white/10 pt-4">
+<span class="text-xl font-bold text-dl-yellow font-mono">$180/day</span>
+</div>
+</article>
+<!-- CARD 6: Sports Car Row 2 -->
+<article class="glass-panel rounded-2xl p-5 hover:border-white/30 transition-all duration-300">
+<div class="h-40 w-full mb-4 flex items-center justify-center overflow-hidden rounded-lg bg-white/5">
+<img alt="Sports Car" class="w-full h-full object-contain p-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtujUIoGTmJ7MKOVRCHTWsI9ZCG602m4y4iQEEWcEA4JUn4McsUoPnEo7ChDOk6ITHoENbm8R8vPqrwey60UA1w7-jSBpeTjfVW_KKRWo_nBPrwjRJn-nWKnQxzOBpVGafugBNdfoFf3IAH2EurJdlN5j5b6984E90IFdzLKwzBMQpBo-pjuURBIwC3e1q0jfthpvcIk-FeiaG8H8r72RDjg0wr6oo6dv0QNZ87tzwzqIVI090p4ymuX-Rp_k2xUoFgY5jd00cWl8y"/>
+</div>
+<div class="space-y-1 mb-6">
+<div class="text-sm text-gray-400">Model: <span class="text-white font-semibold">Audi R8 Spyder</span></div>
+<div class="text-sm text-gray-400">Brand: <span class="text-white">Audi</span></div>
+<div class="text-sm text-gray-400">Plates: <span class="text-white font-mono">SP-999</span></div>
+</div>
+<div class="flex justify-between items-center mb-6 px-2 text-gray-400 text-xs text-center">
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5 text-dl-cyan" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>AC</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5 text-dl-purple" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Auto</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5 text-gray-300" fill="currentColor" viewbox="0 0 24 24"><path d="M4 18v3h3v-3h10v3h3v-6H4zm15-8h-2c-1.1 0-2 .9-2 2v2h4v-2c0-1.1-.9-2-2-2zM7 10H5c-1.1 0-2 .9-2 2v2h4v-2c0-1.1-.9-2-2-2z"></path></svg>
+<span>2</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<svg class="w-5 h-5 text-dl-cyan" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Gas</span>
+</div>
+</div>
+<div class="text-right border-t border-white/10 pt-4">
+<span class="text-xl font-bold text-dl-yellow font-mono">$250/day</span>
+</div>
+</article>
+</section>
+<!-- END: Car Grid -->
+</div>
+</main>
+<!-- END: Main Content Area -->
+</body></html>

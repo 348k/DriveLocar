@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DriveLoca - Create Account</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- FontAwesome for Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            cyber: {
+              dark: '#020510',
+              neon: '#00FFFF',
+              gold: '#FFD700',
+              error: '#FF4444',
+            }
+          },
+          boxShadow: {
+            'neon-glow': '0 0 10px rgba(0, 255, 255, 0.4)',
+            'card-glow': '0 0 40px rgba(255, 255, 255, 0.1), 0 0 15px rgba(255, 215, 0, 0.1)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom CSS for specialized visuals -->
+<style data-purpose="background-effects">
+    /* Circuit board pattern simulation with Radial Depth */
+    .bg-circuit-pattern {
+      background-color: #020510;
+      background-image: 
+        radial-gradient(circle at 50% 40%, rgba(20, 30, 60, 0.5) 0%, #020510 90%),
+        linear-gradient(rgba(2, 5, 16, 0.95), rgba(2, 5, 16, 0.95)),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.3) 1px, transparent 1px),
+        linear-gradient(rgba(30, 41, 59, 0.3) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Radial gradient overlay to create depth */
+    .bg-vignette {
+      background: radial-gradient(circle at center, transparent 10%, #020510 100%);
+    }
+
+    /* Glassmorphism Card Style */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      /* Removed default border to let the gold glow take over */
+    }
+
+    /* Specific glow for the gold border */
+    .border-gold-glow {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 30px rgba(255, 230, 0, 0.2), inset 0 0 20px rgba(255, 230, 0, 0.1);
+    }
+  </style>
+<style data-purpose="form-elements">
+    /* Remove default autofill background in Chrome */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus, 
+    input:-webkit-autofill:active{
+        -webkit-box-shadow: 0 0 0 30px #0c1221 inset !important;
+        -webkit-text-fill-color: white !important;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+    
+    /* Custom Placeholder Color */
+    .placeholder-custom::placeholder {
+      color: #6b7280; /* Cool gray */
+      opacity: 0.8;
+    }
+  
+    /* Enforce dark transparent background for inputs */
+    input {
+      background-color: rgba(0, 0, 0, 0.4) !important;
+    }
+    input:focus {
+      background-color: rgba(0, 0, 0, 0.6) !important;
+    }
+  </style>
+</head>
+<body class="bg-circuit-pattern font-poppins text-white min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- Background Vignette Overlay -->
+<div class="absolute inset-0 bg-vignette pointer-events-none z-0"></div>
+<!-- BEGIN: MainHeader -->
+<header class="w-full px-6 py-5 flex justify-between items-center relative z-20 max-w-7xl mx-auto">
+<!-- Logo Section -->
+<div class="flex flex-col items-center gap-1" data-purpose="logo-container"><i class="fa-solid fa-car-side text-5xl bg-gradient-to-r from-purple-500 to-yellow-400 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(0,255,255,0.6)]"></i><span class="text-2xl font-bold tracking-wide select-none"><span class="text-cyber-neon drop-shadow-[0_0_5px_rgba(0,255,255,0.5)]">Drive</span><span class="text-cyber-gold drop-shadow-[0_0_5px_rgba(255,215,0,0.5)]">Loca</span></span></div>
+<!-- Navigation Menu (Desktop) -->
+<nav class="hidden md:flex items-center gap-16" data-purpose="primary-navigation">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-gradient-to-r from-cyan-900/30 to-transparent text-white border-l-4 border-cyan-400 shadow-[0_0_15px_rgba(0,240,255,0.15)] transition-all" href="#">
+  <span class="font-semibold tracking-wide">BOOKING</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+  <span>FLEET</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+  <span>ADMIN PANEL</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+  <span>REGISTRATION</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors" href="#">
+  <span>PROFILE</span>
+</a>
+</nav>
+<!-- Login Button -->
+<div data-purpose="auth-action">
+<button class="px-6 py-2 rounded-full border border-cyber-gold text-cyber-gold font-medium text-sm hover:bg-cyber-gold hover:text-black transition-all duration-300 shadow-[0_0_10px_rgba(255,215,0,0.2)]">
+        Login
+      </button>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-grow flex items-center justify-center p-4 relative z-10 w-full">
+<!-- Registration Card -->
+<section class="glass-card w-full max-w-lg rounded-2xl p-8 md:p-10 relative overflow-hidden border-gold-glow" data-purpose="registration-card">
+<!-- Subtle top light effect -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-cyber-gold to-transparent opacity-50 blur-sm"></div>
+<!-- Header Text -->
+<div class="text-center mb-8">
+<h1 class="text-3xl md:text-4xl font-bold text-white mb-2 drop-shadow-md">Create Your Account</h1>
+<p class="text-gray-400 text-sm md:text-base font-light">Unlock your premium drive with DriveLoca.</p>
+</div>
+<!-- Registration Form -->
+<form class="space-y-5" data-purpose="signup-form">
+<!-- Field 1: Full Name -->
+<div class="group">
+<label class="block text-gray-300 text-xs font-medium mb-1.5 ml-1">Full Name</label>
+<div class="relative flex items-center">
+<div class="absolute left-4 text-cyber-neon text-lg pointer-events-none drop-shadow-[0_0_5px_rgba(0,255,255,0.8)] top-1/2 -translate-y-1/2">
+<i class="fa-regular fa-user"></i>
+</div>
+<input class="w-full bg-[#0a1025]/80 border border-cyber-neon text-white text-sm rounded-lg focus:ring-2 focus:ring-cyber-neon focus:border-cyber-neon block pl-12 p-3.5 shadow-neon-glow placeholder-custom transition-all outline-none" placeholder="e.g., John Doe" type="text"/>
+</div>
+</div>
+<!-- Field 2: Email Address -->
+<div class="group">
+<label class="block text-gray-300 text-xs font-medium mb-1.5 ml-1">Email Address</label>
+<div class="relative flex items-center">
+<div class="absolute left-4 text-cyber-neon text-lg pointer-events-none drop-shadow-[0_0_5px_rgba(0,255,255,0.8)] top-1/2 -translate-y-1/2">
+<i class="fa-regular fa-envelope"></i>
+</div>
+<input class="w-full bg-[#0a1025]/80 border border-cyber-neon text-white text-sm rounded-lg focus:ring-2 focus:ring-cyber-neon focus:border-cyber-neon block pl-12 p-3.5 shadow-neon-glow placeholder-custom transition-all outline-none" placeholder="e.g., john.doe@example.com" type="email"/>
+</div>
+</div>
+<!-- Field 3: CNH (Driver's License) -->
+<div class="group">
+<label class="block text-gray-300 text-xs font-medium mb-1.5 ml-1">CNH (Driver's License)</label>
+<div class="relative flex items-center">
+<div class="absolute left-4 text-cyber-neon text-lg pointer-events-none drop-shadow-[0_0_5px_rgba(0,255,255,0.8)] top-1/2 -translate-y-1/2">
+<i class="fa-solid fa-car"></i>
+</div>
+<input class="w-full bg-[#0a1025]/80 border border-cyber-neon text-white text-sm rounded-lg focus:ring-2 focus:ring-cyber-neon focus:border-cyber-neon block pl-12 p-3.5 shadow-neon-glow placeholder-custom transition-all outline-none" placeholder="e.g., 12345678900" type="text"/>
+</div>
+</div>
+<!-- Field 4: Date of Birth (ERROR STATE) -->
+<div class="group">
+<label class="block text-gray-300 text-xs font-medium mb-1.5 ml-1">Date of Birth</label>
+<div class="relative flex items-center">
+<div class="absolute left-4 text-cyber-error text-lg pointer-events-none top-1/2 -translate-y-1/2">
+<i class="fa-regular fa-calendar"></i>
+</div>
+<!-- Note: Border is Red (#FF4444) as requested for error state -->
+<input class="w-full bg-[#0a1025]/80 border border-cyber-error text-white text-sm rounded-lg focus:ring-1 focus:ring-cyber-error focus:border-cyber-error block pl-12 p-3.5 shadow-[0_0_8px_rgba(255,68,68,0.4)] placeholder-custom transition-all outline-none" placeholder="DD/MM/YYYY" type="text"/>
+</div>
+<p class="mt-1.5 ml-1 text-xs text-cyber-error font-medium">Minimum age of 21 required.</p>
+</div>
+<!-- Submit Button -->
+<div class="pt-2">
+<button class="w-full bg-cyber-gold hover:bg-yellow-400 text-black font-bold py-3.5 px-4 rounded-lg shadow-[0_0_15px_rgba(255,215,0,0.4)] transition-all transform hover:scale-[1.01] text-sm md:text-base uppercase tracking-wide" type="button">
+            Register Now
+          </button>
+</div>
+<!-- Form Footer Link -->
+<div class="text-center mt-4">
+<p class="text-sm text-gray-400">Already have an account? <a class="text-cyber-gold hover:underline font-medium" href="#">Log In</a></p>
+</div>
+</form>
+</section>
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: PageFooter -->
+<footer class="w-full max-w-7xl mx-auto px-6 py-6 flex flex-col-reverse md:flex-row justify-between items-center relative z-20 gap-4">
+<!-- Copyright -->
+<div class="text-gray-500 text-xs">
+      Copyright © 2022. DriveLoca, Inc. All rights reserved.
+    </div>
+<!-- Social Icons -->
+<div class="flex items-center gap-5">
+<a class="text-gray-400 hover:text-white transition-colors" href="#"><i class="fa-brands fa-facebook-f text-lg"></i></a>
+<a class="text-gray-400 hover:text-white transition-colors" href="#"><i class="fa-brands fa-instagram text-lg"></i></a>
+<a class="text-gray-400 hover:text-white transition-colors" href="#"><i class="fa-brands fa-youtube text-lg"></i></a>
+<a class="text-gray-400 hover:text-white transition-colors" href="#"><i class="fa-brands fa-tiktok text-lg"></i></a>
+</div>
+</footer>
+<!-- END: PageFooter -->
+</body></html>
